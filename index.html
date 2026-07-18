@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+青岛居民峰谷电智能评估与节能规划系统
+</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<header>
+
+
+<h1>
+青岛居民峰谷电智能评估与节能规划系统
+</h1>
+
+
+<p>
+根据家庭结构、生活习惯、家电配置，
+智能评估普通居民电价与峰谷分时电价差异
+</p>
+
+
+<p>
+帮助居民判断：
+是否适合申请峰谷电
+</p>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+电价说明
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+一、青岛居民电费标准说明
+</h2>
+
+
+
+<p class="notice">
+
+本系统依据青岛居民“一户一表”居民用户电价标准进行估算。
+
+计算结果根据家庭设备数量、使用习惯模拟，
+实际用电会受到品牌、能效等级、环境温度、个人习惯影响。
+
+</p>
+
+
+
+
+
+
+<h3>
+普通阶梯电价
+</h3>
+
+
+<table>
+
+
+<tr>
+
+<th>
+年度用电量
+</th>
+
+<th>
+电价
+</th>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+第一档：2520度及以下
+</td>
+
+
+<td>
+0.5469元/度
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td>
+第二档：2520-4800度
+</td>
+
+
+<td>
+0.5969元/度
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td>
+第三档：4800度以上
+</td>
+
+
+<td>
+0.8469元/度
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+
+
+
+
+
+<h3>
+峰谷分时电价
+</h3>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+时期
+</th>
+
+<th>
+峰段
+</th>
+
+<th>
+谷段
+</th>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<td>
+非采暖期
+（4月1日-10月31日）
+</td>
+
+
+<td>
+8:00-22:00
+</td>
+
+
+<td>
+22:00-次日8:00
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<td>
+采暖期
+（11月1日-次年3月31日）
+</td>
+
+
+<td>
+8:00-20:00
+</td>
+
+
+<td>
+20:00-次日8:00
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+
+<p class="notice">
+
+
+系统会分别计算：
+
+<br>
+
+① 普通居民阶梯电费
+
+<br>
+
+② 峰谷分时电费
+
+<br>
+
+③ 采暖期费用
+
+<br>
+
+④ 非采暖期费用
+
+
+</p>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+家庭基础信息
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+二、家庭基本情况
+</h2>
+
+
+
+
+
+<label>
+家庭成员结构
+</label>
+
+
+
+<select id="familyType">
+
+
+<option value="single">
+1人独居
+</option>
+
+
+<option value="couple">
+夫妻2人
+</option>
+
+
+<option value="three">
+三口之家
+</option>
+
+
+<option value="twoChild">
+二孩家庭
+</option>
+
+
+<option value="twins">
+双胞胎家庭
+</option>
+
+
+<option value="triplets">
+三胞胎家庭
+</option>
+
+
+<option value="elderChild">
+三代同堂（老人+夫妻+儿童）
+</option>
+
+
+<option value="elder">
+老人独居
+</option>
+
+
+<option value="large">
+5人以上家庭
+</option>
+
+
+</select>
+
+
+
+
+
+
+<label>
+住宅面积
+</label>
+
+
+<select id="houseArea">
+
+
+<option value="50">
+60㎡以下
+</option>
+
+
+<option value="80">
+60-90㎡
+</option>
+
+
+<option value="120">
+90-120㎡
+</option>
+
+
+<option value="160">
+120-160㎡
+</option>
+
+
+<option value="220">
+160㎡以上
+</option>
+
+
+</select>
+
+
+
+
+
+
+<label>
+白天家庭状态
+</label>
+
+
+<select id="dayStatus">
+
+
+<option value="away">
+工作日白天无人
+</option>
+
+
+<option value="elderHome">
+老人白天在家
+</option>
+
+
+<option value="childHome">
+儿童白天在家
+</option>
+
+
+<option value="elderChild">
+老人照顾孩子
+</option>
+
+
+<option value="workHome">
+居家办公
+</option>
+
+
+<option value="allDay">
+全天有人活动
+</option>
+
+
+</select>
+
+
+
+
+
+
+<label>
+家庭人数规模
+</label>
+
+
+<select id="people">
+
+
+<option value="1">
+1人
+</option>
+
+
+<option value="2">
+2人
+</option>
+
+
+<option value="3">
+3人
+</option>
+
+
+<option value="4">
+4人
+</option>
+
+
+<option value="5">
+5人
+</option>
+
+
+<option value="6">
+6人以上
+</option>
+
+
+</select>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+采暖方式
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+三、冬季采暖方式
+</h2>
+
+
+<select id="heatingType">
+
+
+<option value="central">
+集中供暖（青岛常见）
+</option>
+
+
+<option value="air">
+集中供暖+空调辅助
+</option>
+
+
+<option value="heater">
+电暖器
+</option>
+
+
+<option value="floor">
+电地暖
+</option>
+
+
+<option value="energy">
+空气能采暖
+</option>
+
+
+</select>
+
+
+
+<p class="notice">
+
+青岛集中供暖家庭默认不计算电采暖费用。
+如选择电采暖，将按照额外耗电模型估算。
+
+</p>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+空调第一部分
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+四、空调设备配置
+</h2>
+
+
+<p class="notice">
+
+请按照家庭实际安装情况选择。
+系统会根据匹数、数量、能效等级估算耗电。
+
+</p>
+
+
+
+
+
+<h3>
+客厅空调
+</h3>
+
+
+
+<select id="livingAir">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+1.5匹挂机
+</option>
+
+
+<option value="2">
+2匹挂机
+</option>
+
+
+<option value="3">
+3匹柜机
+</option>
+
+
+<option value="4">
+风管机
+</option>
+
+
+<option value="5">
+中央空调
+</option>
+
+
+</select>
+
+
+
+
+<select id="livingLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+<!-- =========================
+卧室空调
+========================= -->
+
+
+<h3>
+主卧空调
+</h3>
+
+
+<select id="masterAir">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+1匹挂机
+</option>
+
+
+<option value="2">
+1.5匹挂机
+</option>
+
+
+<option value="3">
+2匹挂机
+</option>
+
+
+</select>
+
+
+
+<select id="masterLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+<h3>
+次卧空调
+</h3>
+
+
+<select id="secondAir">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+1匹挂机
+</option>
+
+
+<option value="2">
+1.5匹挂机
+</option>
+
+
+<option value="3">
+2匹挂机
+</option>
+
+
+</select>
+
+
+
+<select id="secondLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<h3>
+儿童房空调
+</h3>
+
+
+<select id="childAir">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+1匹挂机
+</option>
+
+
+<option value="2">
+1.5匹挂机
+</option>
+
+
+</select>
+
+
+
+
+<select id="childLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+<h3>
+书房/办公区域空调
+</h3>
+
+
+<select id="studyAir">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+1匹挂机
+</option>
+
+
+<option value="2">
+1.5匹挂机
+</option>
+
+
+</select>
+
+
+
+<select id="studyLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+夏天空调使用时间
+</label>
+
+
+<select id="airTime">
+
+
+<option value="low">
+每天1-3小时
+</option>
+
+
+<option value="normal">
+每天3-6小时
+</option>
+
+
+<option value="night">
+晚上睡眠使用
+</option>
+
+
+<option value="all">
+全天运行
+</option>
+
+
+</select>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+冰箱
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+五、冰箱配置
+</h2>
+
+
+<p class="notice">
+
+冰箱属于全年持续运行设备，
+容量和能效会明显影响全年耗电。
+
+</p>
+
+
+
+<select id="fridgeType">
+
+
+<option value="0">
+无冰箱
+</option>
+
+
+<option value="1">
+单门100-150L
+</option>
+
+
+<option value="2">
+双门200-300L
+</option>
+
+
+<option value="3">
+三门300-450L
+</option>
+
+
+<option value="4">
+对开门450-600L
+</option>
+
+
+<option value="5">
+十字四门500-700L
+</option>
+
+
+<option value="6">
+嵌入式冰箱
+</option>
+
+
+</select>
+
+
+
+<label>
+冰箱数量
+</label>
+
+
+<select id="fridgeNum">
+
+
+<option>
+0
+</option>
+
+<option>
+1
+</option>
+
+<option>
+2
+</option>
+
+<option>
+3
+</option>
+
+
+</select>
+
+
+
+
+<label>
+冰箱能效等级
+</label>
+
+
+<select id="fridgeLevel">
+
+
+<option value="1">
+一级能效
+</option>
+
+
+<option value="2">
+二级能效
+</option>
+
+
+<option value="3">
+三级能效
+</option>
+
+
+<option value="4">
+不知道
+</option>
+
+
+</select>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+洗衣设备
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+六、洗衣设备
+</h2>
+
+
+
+<label>
+主洗衣机
+</label>
+
+
+<select id="washer">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+波轮洗衣机
+</option>
+
+
+<option value="2">
+滚筒洗衣机
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+烘干设备
+</label>
+
+
+<select id="dryer">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+洗烘一体机
+</option>
+
+
+<option value="2">
+独立烘干机
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+特殊洗衣设备
+</label>
+
+
+<select id="specialWasher">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+儿童洗衣机
+</option>
+
+
+<option value="2">
+内衣专用洗衣机
+</option>
+
+
+<option value="3">
+儿童+内衣双设备
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+洗衣频率
+</label>
+
+
+<select id="washFrequency">
+
+
+<option value="low">
+每周1-2次
+</option>
+
+
+<option value="normal">
+每周3-5次
+</option>
+
+
+<option value="high">
+每天一次
+</option>
+
+
+<option value="veryHigh">
+每天多次
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+洗衣时间
+</label>
+
+
+<select id="washTime">
+
+
+<option value="day">
+白天
+</option>
+
+
+<option value="night">
+晚上
+</option>
+
+
+<option value="valley">
+22点后谷电
+</option>
+
+
+</select>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+热水系统
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+七、家庭热水系统
+</h2>
+
+
+
+<p class="notice">
+
+燃气热水器、电热水器、空气能只能选择一种。
+
+</p>
+
+
+
+<select id="waterType"
+onchange="changeWaterType()">
+
+
+
+<option value="">
+请选择
+</option>
+
+
+<option value="gas">
+燃气热水器
+</option>
+
+
+<option value="electric">
+电热水器
+</option>
+
+
+<option value="air">
+空气能热水器
+</option>
+
+
+<option value="central">
+小区集中热水
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+<div id="gasBox"
+style="display:none">
+
+
+<label>
+燃气热水器容量
+</label>
+
+
+<select id="gasSize">
+
+
+<option>
+12L
+</option>
+
+
+<option>
+16L
+</option>
+
+
+<option>
+20L
+</option>
+
+
+<option>
+24L
+</option>
+
+
+<option>
+26L
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div id="electricWaterBox"
+style="display:none">
+
+
+<label>
+电热水器容量
+</label>
+
+
+<select id="electricSize">
+
+
+<option>
+40L
+</option>
+
+
+<option>
+50L
+</option>
+
+
+<option>
+60L
+</option>
+
+
+<option>
+80L
+</option>
+
+
+<option>
+100L
+</option>
+
+
+</select>
+
+
+
+<select id="electricMode">
+
+
+<option value="normal">
+全天保温
+</option>
+
+
+<option value="valley">
+谷电加热
+</option>
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+<div id="airWaterBox"
+style="display:none">
+
+
+<label>
+空气能容量
+</label>
+
+
+<select id="airSize">
+
+
+<option>
+150L
+</option>
+
+
+<option>
+200L
+</option>
+
+
+<option>
+300L
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div id="centralWaterBox"
+style="display:none">
+
+
+<label>
+循环泵
+</label>
+
+
+<select id="pump">
+
+
+<option value="no">
+无
+</option>
+
+
+<option value="yes">
+有
+</option>
+
+
+</select>
+
+
+</div>
+
+
+</section>
+<!-- =========================
+厨房家电
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+八、厨房家电配置
+</h2>
+
+
+<p class="notice">
+
+请选择家庭实际拥有设备，
+系统按照平均功率估算。
+
+</p>
+
+
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+设备
+</th>
+
+<th>
+是否拥有
+</th>
+
+
+</tr>
+
+
+
+<tr>
+
+<td>
+电饭煲
+</td>
+
+<td>
+
+<select id="rice">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+微波炉
+</td>
+
+<td>
+
+<select id="microwave">
+
+<option value="0">
+无
+</option>
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+空气炸锅
+</td>
+
+<td>
+
+<select id="airFryer">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+电磁炉
+</td>
+
+<td>
+
+<select id="induction">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+烤箱
+</td>
+
+<td>
+
+<select id="oven">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+蒸烤箱
+</td>
+
+<td>
+
+<select id="steamOven">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+洗碗机
+</td>
+
+<td>
+
+<select id="dishwasher">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+破壁机
+</td>
+
+<td>
+
+<select id="blender">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+咖啡机
+</td>
+
+<td>
+
+<select id="coffee">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+即热饮水机
+</td>
+
+<td>
+
+<select id="waterPurifier">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+垃圾处理器
+</td>
+
+<td>
+
+<select id="garbage">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+消毒柜
+</td>
+
+<td>
+
+<select id="sanitize">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+制冰机/冰吧
+</td>
+
+<td>
+
+<select id="ice">
+
+
+<option value="0">
+无
+</option>
+
+
+<option value="1">
+有
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+娱乐办公
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+九、娱乐与办公设备
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+设备
+</th>
+
+<th>
+数量
+</th>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+电视
+</td>
+
+<td>
+
+<select id="tv">
+
+<option>0</option>
+
+<option>1</option>
+
+<option>2</option>
+
+<option>3</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+台式电脑
+</td>
+
+<td>
+
+<select id="desktop">
+
+<option>0</option>
+
+<option>1</option>
+
+<option>2</option>
+
+
+</select>
+
+
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+笔记本电脑
+</td>
+
+<td>
+
+<select id="laptop">
+
+<option>0</option>
+
+<option>1</option>
+
+<option>2</option>
+
+<option>3</option>
+
+
+</select>
+
+
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+游戏主机/高性能电脑
+</td>
+
+<td>
+
+<select id="game">
+
+<option>0</option>
+
+<option>1</option>
+
+<option>2</option>
+
+
+</select>
+
+
+</td>
+
+</tr>
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+智能家居
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+十、智能家居设备
+</h2>
+
+
+
+<p class="notice">
+
+如果没有智能设备，请选择“无”。
+
+</p>
+
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+设备
+</th>
+
+<th>
+数量
+</th>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+智能设备
+</td>
+
+
+<td>
+
+
+<select id="smartNone">
+
+
+<option value="1">
+无智能设备
+</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能音箱
+</td>
+
+
+<td>
+
+
+<select id="smartSpeaker">
+
+
+<option>0</option>
+
+<option>1</option>
+
+<option>2</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能插座
+</td>
+
+
+<td>
+
+
+<select id="smartSocket">
+
+
+<option>0</option>
+
+<option>1</option>
+
+<option>5</option>
+
+<option>10</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能开关
+</td>
+
+
+<td>
+
+
+<select id="smartSwitch">
+
+
+<option>0</option>
+
+<option>5</option>
+
+<option>10</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能灯具
+</td>
+
+
+<td>
+
+
+<select id="smartLight">
+
+
+<option>0</option>
+
+<option>5</option>
+
+<option>10</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能窗帘
+</td>
+
+
+<td>
+
+
+<select id="smartCurtain">
+
+
+<option>0</option>
+
+<option>1</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+智能门锁
+</td>
+
+
+<td>
+
+
+<select id="smartLock">
+
+
+<option>0</option>
+
+<option>1</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+家庭能源管理系统
+</td>
+
+
+<td>
+
+
+<select id="energySystem">
+
+
+<option>0</option>
+
+<option>1</option>
+
+
+</select>
+
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+计算
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+十一、智能分析
+</h2>
+
+
+
+<button onclick="calculatePower()">
+
+开始峰谷电智能分析
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+结果
+========================= -->
+
+
+<section class="card">
+
+
+<h2>
+分析结果
+</h2>
+
+
+
+<div id="result">
+
+
+请填写家庭信息后点击分析。
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+
+</html>
